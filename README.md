@@ -1,0 +1,43 @@
+# TurnBasedGame.Contracts
+
+The **product** RabbitMQ integration event contracts for the Turn-Based Game Platform — the immutable
+`record` messages that services produce and consume across the bus, without a compile-time dependency
+on each other.
+
+These contracts were extracted out of the generic `Platform.Shared.*` libraries so the shared platform
+stays product-agnostic: the generic **`IntegrationEvent`** envelope (EventId / OccurredAtUtc / TraceId /
+CorrelationId) remains in `Platform.Shared.Contracts` and is consumed here as a dependency; the
+product-specific events live in this package.
+
+## Stack
+
+- .NET 10, C# 14 — a contracts-only class library (no logic).
+- Depends on `Platform.Shared.Contracts` (GitHub Packages, `platform-shared` org) for `IntegrationEvent`.
+- Published as the NuGet package **`TurnBasedGame.Contracts`** to GitHub Packages (`turn-based-game-platform` org).
+
+## Events
+
+| Namespace | Events |
+|---|---|
+| `TurnBasedGame.Contracts.ChatService` | `InviteCreatedEvent`, `InviteAcceptedEvent`, `InviteDeclinedEvent`, `InviteCancelledEvent`, `InviteExpiredEvent`, `MessageSentEvent`, `SystemBroadcastSentEvent` |
+| `TurnBasedGame.Contracts.GameService` | `GameSessionStartedEvent`, `GameTurnMadeEvent`, `GameSessionFinishedEvent` |
+| `TurnBasedGame.Contracts.IdentityService` | `UserBannedEvent` |
+
+> **MassTransit note:** the message's .NET type (namespace + name) determines its exchange/urn. These
+> events moved from `Platform.Shared.Contracts.*` to `TurnBasedGame.Contracts.*`, which changes the urn —
+> all producers and consumers were retargeted together (pre-release, no compatibility window required).
+
+## Build
+
+```bash
+dotnet build
+```
+
+## Versioning
+
+SemVer, published on a `v*` git tag (see `.github/workflows/main-pipeline.yml`). Independent of the
+`Platform.Shared.*` lockstep version.
+
+## License
+
+AGPLv3
