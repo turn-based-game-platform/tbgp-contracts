@@ -20,7 +20,7 @@ product-specific events live in this package.
 | Namespace | Events |
 |---|---|
 | `TurnBasedGame.Contracts.ChatService` | `InviteCreatedEvent`, `InviteAcceptedEvent`, `InviteDeclinedEvent`, `InviteCancelledEvent`, `InviteExpiredEvent`, `MessageSentEvent`, `SystemBroadcastSentEvent` |
-| `TurnBasedGame.Contracts.GameService` | `GameSessionStartedEvent`, `GameTurnMadeEvent`, `GameSessionFinishedEvent` |
+| `TurnBasedGame.Contracts.GameService` | `GameSessionStartedEvent`, `GameTurnMadeEvent`, `GameSessionFinishedEvent`, `GameSessionRolledBackEvent` (+ the value records they carry: `GameParticipantView`, `GameParticipantResult`) |
 | `TurnBasedGame.Contracts.IdentityService` | `UserBannedEvent` |
 
 > **MassTransit note:** the message's .NET type (namespace + name) determines its exchange/urn. These
