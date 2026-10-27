@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-10-27
+
+### Added
+
+- **`GameService`: per-player realtime game-state push + full finish results (additive, non-breaking).**
+  - `GameTurnMadeEvent` now carries `GameType` and `Views` — a per-participant list of
+    `GameParticipantView(PlayerId, View)` where `View` is that player's server-filtered projection
+    (hidden info already stripped) as structured JSON (`JsonElement` — the game's own view contract,
+    not a JSON-encoded string). Notification routes each participant their own slice.
+  - `GameSessionFinishedEvent` now carries `Reason` and `Results` — a per-participant list of
+    `GameParticipantResult(PlayerId, Standing, Rank, Score)`. `FinalStatus` (the end kind) and
+    `ParticipantIds` are unchanged; `Results` is the authoritative per-player outcome.
+  - `GameSessionStartedEvent` now carries `GameType` and `Views` — each participant's own view of the
+    starting position, so play begins without a round-trip.
+  - New `GameSessionRolledBackEvent` (`game-service.game-session-rolled-back`): an admin rollback
+    re-opens the session at an earlier step; carries `GameType`, `StepNumber`,
+    `CurrentTurnParticipantId` and each participant's `Views` of the restored state.
+  - New shared value records `GameParticipantView`, `GameParticipantResult`.
+
 ## [1.0.0] - 2026-10-25
 
 ### Added
