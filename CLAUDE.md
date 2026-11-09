@@ -22,7 +22,7 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
 - **No business logic, no EF, no MediatR, no MassTransit reference here** — just the message shapes.
 - Keep `CHANGELOG.md` current (Keep a Changelog + SemVer). Publish on a `v*` tag.
 - File-scoped namespaces, primary constructors where applicable, `dotnet format` clean (CI gate:
-  whitespace + style).
+  whitespace, style and analyzers).
 
 ## Consumers
 `identity`, `chat`, `game`, `notification` reference this package (BFFs do not). They also keep
