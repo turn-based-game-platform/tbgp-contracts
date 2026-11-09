@@ -7,7 +7,8 @@ on:
 
 jobs:
   build-publish:
-    runs-on: ubuntu-latest
+    # A fixed image, moved on deliberately (ubuntu-latest switches under us).
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       packages: write
@@ -15,9 +16,9 @@ jobs:
       # Restore of Platform.Shared.Contracts (platform-shared org) needs a cross-org PAT.
       NuGetPackageSourceCredentials_github: Username=${{ github.actor }};Password=${{ secrets.PACKAGES_READ_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
