@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Each package is restored from one source only** (`packageSourceMapping` in `nuget.config`): `Platform.Shared.*`
+  from the platform's feed, everything else from nuget.org. NuGet took a package from whichever source answered
+  first, so the same id and version published on nuget.org could have reached a build (the warning NU1507 said so).
+  Nothing in the package changes.
+
 ## [1.1.0] - 2026-10-27
 
 ### Added
