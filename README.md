@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/mark-dark.svg">
+    <img alt="" src=".github/assets/mark-light.svg" width="96" height="96">
+  </picture>
+</p>
+
 # TurnBasedGame.Contracts
 
 The **product** RabbitMQ integration event contracts for the Turn-Based Game Platform — the immutable
