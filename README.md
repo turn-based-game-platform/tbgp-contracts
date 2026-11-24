@@ -42,7 +42,8 @@ dotnet build
 
 ## Versioning
 
-SemVer, published on a `v*` git tag (see `.github/workflows/main-pipeline.yml`). Independent of the
+SemVer, published on a `v*` git tag (see `.github/workflows/main-pipeline.yml`), with the version's release page on
+GitHub made of its `CHANGELOG.md` section (a tag without one publishes nothing). Independent of the
 `Platform.Shared.*` lockstep version.
 
 ## License
