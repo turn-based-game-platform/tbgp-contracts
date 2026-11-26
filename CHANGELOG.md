@@ -20,6 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   first, so the same id and version published on nuget.org could have reached a build (the warning NU1507 said so).
   Nothing in the package changes.
 
+### Dependencies
+
+- **One .NET SDK, pinned by `global.json`** (10.0.404), locally and in CI: the runner image also carries a newer SDK,
+  which `dotnet` took without the file — its analyzers differ from the ones a developer runs.
+
 ## [1.1.0] - 2026-10-27
 
 ### Added
