@@ -20,6 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The pipeline ran on pull requests alone, which this repository does not take, so a change was first built by its
   release.
 
+### Changed
+
+- **The pipelines run on a fixed runner image** (`ubuntu-24.04`, moved on deliberately) with the current actions, and
+  the format gate runs the analyzers too — it checked whitespace and style only.
+
 ### Security
 
 - **Each package is restored from one source only** (`packageSourceMapping` in `nuget.config`): `Platform.Shared.*`
