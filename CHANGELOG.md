@@ -14,7 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   here publishes nothing.
 - **The platform's shared checks hold the project** (`Platform.Shared.Build`, a global package reference): the .NET
   analyzers as errors, the banned APIs, the reference checks, the audit of vulnerable packages. It builds clean under
-  them as it is.
+  them as it is. Every change is read by gitleaks too — a push's commits, a pull request's: secrets and the platform's
+  text rules.
 - **The checks run on every push to `main`,** where this repository's changes land: restore, build and the format gate.
   The pipeline ran on pull requests alone, which this repository does not take, so a change was first built by its
   release.
