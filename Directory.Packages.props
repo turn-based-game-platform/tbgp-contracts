@@ -6,6 +6,6 @@
 
   <ItemGroup>
     <!-- Generic platform base (IntegrationEvent envelope). Product contracts live HERE; the base stays generic. -->
-    <PackageVersion Include="Platform.Shared.Contracts" Version="1.6.12" />
+    <PackageVersion Include="Platform.Shared.Contracts" Version="1.30.0" />
   </ItemGroup>
 </Project>

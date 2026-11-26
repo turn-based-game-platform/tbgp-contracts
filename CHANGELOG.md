@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Dependencies
 
+- **`Platform.Shared.Contracts` 1.30.0** (from 1.6.12), the version every consumer runs: 1.6.12 left the platform's feed
+  with its other early packages, and a clean restore took 1.29.0 in its place, saying so only in a warning (NU1603).
+  Nothing in this package's events changes.
 - **One .NET SDK, pinned by `global.json`** (10.0.404), locally and in CI: the runner image also carries a newer SDK,
   which `dotnet` took without the file — its analyzers differ from the ones a developer runs.
 
