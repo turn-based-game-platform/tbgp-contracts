@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A release page on GitHub for every version:** the tag's pipeline publishes it after the package — the version's
   section of this changelog, where the package is and the changes since the version before. A tag without a section
   here publishes nothing.
+- **The platform's shared checks hold the project** (`Platform.Shared.Build`, a global package reference): the .NET
+  analyzers as errors, the banned APIs, the reference checks, the audit of vulnerable packages. It builds clean under
+  them as it is.
 
 ### Security
 

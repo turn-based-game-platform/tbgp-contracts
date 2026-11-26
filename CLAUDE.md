@@ -25,6 +25,8 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
   publishes nothing).
 - File-scoped namespaces, primary constructors where applicable, `dotnet format` clean (CI gate:
   whitespace, style and analyzers).
+- **The shared checks:** `Platform.Shared.Build` is a global package reference (`Directory.Packages.props`) — analyzers
+  as errors, the banned APIs, the reference checks, the audit of vulnerable packages.
 
 ## Consumers
 `identity`, `chat`, `game`, `notification` reference this package (BFFs do not). They also keep
