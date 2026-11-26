@@ -14,8 +14,9 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
   `Platform.Shared.Contracts`, available via a global `Using`). Init-only properties, no methods. Small
   value records an event carries (e.g. `GameParticipantView`) live next to it and stay logic-free.
 - **Versioning:** the version lives only in the git tag `vX.Y.Z` (CI packs with `-p:Version`) and in
-  `CHANGELOG.md`. Commits: `type(scope): description`, scope = the producing service's folder
-  (`chat`, `game`, `identity`), `deps`, or `release`.
+  `CHANGELOG.md`. Commits: `type(scope): description`, scope = the producing service (`chat`, `game`, `identity` — the
+  folders `ChatService/`, `GameService/`, `IdentityService/`), `deps`, `workflows`, `release`; a document — `readme`,
+  `claude`, `changelog`.
 - **Namespaces = folder hierarchy:** `TurnBasedGame.Contracts.{ChatService|GameService|IdentityService}`.
   The .NET type name + namespace is the MassTransit urn — **renaming/moving a type is a breaking bus
   change**; coordinate producers + consumers (pre-release only).
