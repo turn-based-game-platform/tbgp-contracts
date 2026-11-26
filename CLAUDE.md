@@ -27,6 +27,8 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
   whitespace, style and analyzers).
 - **The shared checks:** `Platform.Shared.Build` is a global package reference (`Directory.Packages.props`) — analyzers
   as errors, the banned APIs, the reference checks, the audit of vulnerable packages.
+- **CI:** `.github/workflows/pr-pipeline.yml` — restore, build, the format gate — runs on every push to `main` (this
+  repository works on it directly) and on a pull request; `main-pipeline.yml` publishes on a `v*` tag.
 
 ## Consumers
 `identity`, `chat`, `game`, `notification` reference this package (BFFs do not). They also keep

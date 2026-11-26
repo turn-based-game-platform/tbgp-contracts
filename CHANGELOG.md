@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The platform's shared checks hold the project** (`Platform.Shared.Build`, a global package reference): the .NET
   analyzers as errors, the banned APIs, the reference checks, the audit of vulnerable packages. It builds clean under
   them as it is.
+- **The checks run on every push to `main`,** where this repository's changes land: restore, build and the format gate.
+  The pipeline ran on pull requests alone, which this repository does not take, so a change was first built by its
+  release.
 
 ### Security
 
