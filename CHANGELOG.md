@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **An account closed and an admin's rights taken are events now** (identity): `AccountDeactivatedEvent` and
+  `AdminRightsRevokedEvent`, each naming the account — its id, the subject of its tokens. Whatever the account is signed
+  in with can end at once, as a ban's event already allowed. Only added: nothing that exists changes.
 - **A release page on GitHub for every version:** the tag's pipeline publishes it after the package — the version's
   section of this changelog, where the package is and the changes since the version before. A tag without a section
   here publishes nothing.
