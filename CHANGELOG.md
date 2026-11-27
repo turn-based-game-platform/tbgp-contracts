@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-27
+
+Two events of the identity service — an account closed, an admin's rights taken — so that whatever the account is
+signed in with ends at once; only added, nothing that exists changes. The package is now built under the platform's
+shared checks, and every version gets a release page.
+
 ### Added
 
 - **An account closed and an admin's rights taken are events now** (identity): `AccountDeactivatedEvent` and
