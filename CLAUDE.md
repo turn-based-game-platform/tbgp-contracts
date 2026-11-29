@@ -34,9 +34,9 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
   `v*` tag.
 
 ## Consumers
-`identity`, `chat`, `game`, `notification` reference this package (BFFs do not). They also keep
-`Platform.Shared.Contracts` for the `IntegrationEvent` base and their own internal events (e.g. identity's
-`EmailConfirmationRequestedEvent`).
+`identity`, `chat`, `game`, `notification` and both BFFs (`user-bff`, `admin-bff` — the identity events that end an
+account's sessions) reference this package. The services also keep `Platform.Shared.Contracts` for the
+`IntegrationEvent` base and their own internal events (e.g. identity's `EmailConfirmationRequestedEvent`).
 
 ## Build
 ```bash
