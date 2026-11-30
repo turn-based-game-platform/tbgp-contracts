@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-30
+
+One event of the identity service — what an account signs in with changed — so that whatever it was signed in with
+elsewhere ends at once; only added, nothing that exists changes.
+
+### Added
+
+- **What an account signs in with changed — an event** (identity): `AccountCredentialsChangedEvent`, naming the account —
+  its id, the subject of its tokens — when its password is changed or reset or its e-mail address changes; whatever it
+  was signed in with elsewhere can end at once. Only added: nothing that exists changes.
+
 ## [1.2.0] - 2026-11-27
 
 Two events of the identity service — an account closed, an admin's rights taken — so that whatever the account is
