@@ -21,7 +21,7 @@ jobs:
       # Platform.Shared.Contracts is a private GitHub Package in the `platform-shared` org.
       # Restore needs a PAT with `read:packages` for that org (PACKAGES_READ_TOKEN repo secret);
       # the default GITHUB_TOKEN cannot read another org's private packages.
-      NuGetPackageSourceCredentials_github: Username=${{ github.actor }};Password=${{ secrets.PACKAGES_READ_TOKEN }}
+      NuGetPackageSourceCredentials_PlatformShared: Username=${{ github.actor }};Password=${{ secrets.PACKAGES_READ_TOKEN }}
     steps:
       # The whole history: gitleaks below reads the commits this run checks.
       - uses: actions/checkout@v7
