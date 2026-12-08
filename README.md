@@ -28,7 +28,10 @@ product-specific events live in this package.
 |---|---|
 | `TurnBasedGame.Contracts.ChatService` | `InviteCreatedEvent`, `InviteAcceptedEvent`, `InviteDeclinedEvent`, `InviteCancelledEvent`, `InviteExpiredEvent`, `MessageSentEvent`, `SystemBroadcastSentEvent` |
 | `TurnBasedGame.Contracts.GameService` | `GameSessionStartedEvent`, `GameTurnMadeEvent`, `GameSessionFinishedEvent`, `GameSessionRolledBackEvent` (+ the value records they carry: `GameParticipantView`, `GameParticipantResult`) |
-| `TurnBasedGame.Contracts.IdentityService` | `UserBannedEvent` |
+| `TurnBasedGame.Contracts.IdentityService` | `UserBannedEvent`, `AccountDeactivatedEvent`, `AdminRightsRevokedEvent`, `AccountCredentialsChangedEvent` |
+
+Every event and every value it carries is described where it is declared — who publishes it, what each member
+means, what a null says — and the package's build holds it so: an undescribed public member is an error.
 
 > **MassTransit note:** the message's .NET type (namespace + name) determines its exchange/urn. These
 > events moved from `Platform.Shared.Contracts.*` to `TurnBasedGame.Contracts.*`, which changes the urn —

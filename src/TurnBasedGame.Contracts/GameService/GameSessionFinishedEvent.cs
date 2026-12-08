@@ -1,18 +1,22 @@
 namespace TurnBasedGame.Contracts.GameService;
 
 /// <summary>
-/// Published when a GameSession finishes (player Finish or admin force-finish). Carries the full
-/// outcome: how it ended plus each participant's result slice.
+/// Published by the game service when a game ends — by the move that decides it, a player's finish, or an admin's
+/// force-finish — with its whole outcome: how it ended and each participant's result.
 /// Topic: game-service.game-session-finished
 /// </summary>
 public sealed record GameSessionFinishedEvent : IntegrationEvent
 {
+    /// <summary>The game's id.</summary>
     public Guid GameSessionId { get; init; }
 
-    /// <summary>How the game ended — the <c>GameEndKind</c> (<c>Decided</c>/<c>Draw</c>/<c>Aborted</c>).</summary>
+    /// <summary>How the game ended, by its name: <c>Decided</c>, <c>Draw</c> or <c>Aborted</c> (no result).</summary>
     public string FinalStatus { get; init; } = string.Empty;
 
-    /// <summary>Open, game- or platform-specific reason code for the ending (e.g. "AllShipsSunk", "AdminForceFinish"); null if none.</summary>
+    /// <summary>
+    /// Why it ended, an open code of the game or the platform (<c>AllShipsSunk</c>, <c>AdminForceFinish</c>); null when
+    /// the ending names none.
+    /// </summary>
     public string? Reason { get; init; }
 
     /// <summary>The participating players (roster convenience; the authoritative per-player outcome is <see cref="Results"/>).</summary>

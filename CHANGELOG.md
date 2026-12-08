@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Every event and every value it carries is described:** who publishes it and when, what each member means, its
+  bounds and what a null says — read where an event is declared, and shown by an IDE beside the member. The package's
+  build holds it: an undescribed public member is an error. The events themselves are the same.
+
+### Dependencies
+
+- **Platform.Shared.Contracts and the platform's shared checks 1.39.0**, past 1.30.0: a consumer takes the libraries
+  at 1.39.0 or later with this version.
+
 ## [1.3.0] - 2026-11-30
 
 One event of the identity service — what an account signs in with changed — so that whatever it was signed in with

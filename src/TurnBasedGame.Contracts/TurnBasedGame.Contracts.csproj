@@ -8,6 +8,9 @@
     <AssemblyName>TurnBasedGame.Contracts</AssemblyName>
     <Description>Turn-Based Game Platform — product RabbitMQ integration event contracts (Chat, Game, Identity). Depends on Platform.Shared.Contracts for the generic IntegrationEvent envelope.</Description>
     <PackageId>TurnBasedGame.Contracts</PackageId>
+    <!-- A package: its public API — every event and value it carries — is described whole, which the shared checks hold
+         (an undescribed public member is an error). -->
+    <PlatformPublicApi>true</PlatformPublicApi>
   </PropertyGroup>
 
   <ItemGroup>

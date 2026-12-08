@@ -15,8 +15,8 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
   value records an event carries (e.g. `GameParticipantView`) live next to it and stay logic-free.
 - **Versioning:** the version lives only in the git tag `vX.Y.Z` (CI packs with `-p:Version`) and in
   `CHANGELOG.md`. Commits: `type(scope): description`, scope = the producing service (`chat`, `game`, `identity` — the
-  folders `ChatService/`, `GameService/`, `IdentityService/`), `deps`, `workflows`, `release`; a document — `readme`,
-  `claude`, `changelog`.
+  folders `ChatService/`, `GameService/`, `IdentityService/`), `api` (the package's public API as a whole — its
+  descriptions, its gate), `deps`, `workflows`, `release`; a document — `readme`, `claude`, `changelog`.
 - **Namespaces = folder hierarchy:** `TurnBasedGame.Contracts.{ChatService|GameService|IdentityService}`.
   The .NET type name + namespace is the MassTransit urn — **renaming/moving a type is a breaking bus
   change**; coordinate producers + consumers (pre-release only).
@@ -27,7 +27,10 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
 - File-scoped namespaces, primary constructors where applicable, `dotnet format` clean (CI gate:
   whitespace, style and analyzers).
 - **The shared checks:** `Platform.Shared.Build` is a global package reference (`Directory.Packages.props`) — analyzers
-  as errors, the banned APIs, the reference checks, the audit of vulnerable packages.
+  as errors, the banned APIs, the reference checks, the audit of vulnerable packages. The package is a public API
+  (`PlatformPublicApi` in its project): every event, every value record and every member is described — who publishes
+  it, what it means, what a null says — and an undescribed one is an error (CS1591; a record's parameter left out of
+  its description, CS1573).
 - **CI:** `.github/workflows/pr-pipeline.yml` — restore, gitleaks over the commits it checks (the platform's text rules
   from the shared checks' package, extending this repository's `.gitleaks.toml`), build, the format gate — runs on
   every push to `main` (this repository works on it directly) and on a pull request; `main-pipeline.yml` publishes on a

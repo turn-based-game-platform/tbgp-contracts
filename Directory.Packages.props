@@ -6,12 +6,12 @@
 
   <ItemGroup>
     <!-- Generic platform base (IntegrationEvent envelope). Product contracts live HERE; the base stays generic. -->
-    <PackageVersion Include="Platform.Shared.Contracts" Version="1.30.0" />
+    <PackageVersion Include="Platform.Shared.Contracts" Version="1.39.0" />
   </ItemGroup>
 
   <!-- The platform's shared checks hold every project of this repository: analyzers as errors, the banned APIs, the
        reference checks, the audit of vulnerable packages. -->
   <ItemGroup>
-    <GlobalPackageReference Include="Platform.Shared.Build" Version="1.30.0" />
+    <GlobalPackageReference Include="Platform.Shared.Build" Version="1.39.0" />
   </ItemGroup>
 </Project>

@@ -1,26 +1,33 @@
 namespace TurnBasedGame.Contracts.GameService;
 
 /// <summary>
-/// Published when a player makes a turn (EndTurn, Finish or a game move). Carries a per-participant
-/// server-filtered view of the resulting state, which Notification pushes to each player in realtime.
+/// Published by the game service when a player makes a turn — a move, an end of turn or a finish — with each
+/// participant's own view of the state it left, which the notification service pushes to each player.
 /// Topic: game-service.game-turn-made
 /// </summary>
 public sealed record GameTurnMadeEvent : IntegrationEvent
 {
+    /// <summary>The game's id.</summary>
     public Guid GameSessionId { get; init; }
 
-    /// <summary>The game's type key (e.g. "tictactoe"), so the client picks the right renderer for <see cref="Views"/>.</summary>
+    /// <summary>The game's type key (<c>tictactoe</c>), so the client picks the renderer for <see cref="Views"/>.</summary>
     public string GameType { get; init; } = string.Empty;
 
+    /// <summary>The game's step after this turn: 1 after the first.</summary>
     public int StepNumber { get; init; }
+
+    /// <summary>The player who made the turn.</summary>
     public Guid ActedByParticipantId { get; init; }
+
+    /// <summary>What the turn was, by its name: <c>Move</c>, <c>EndTurn</c> or <c>Finish</c>.</summary>
     public string Action { get; init; } = string.Empty;
+
+    /// <summary>The player whose turn it is now; when this turn ended the game, the player who made it.</summary>
     public Guid NextTurnParticipantId { get; init; }
 
     /// <summary>
-    /// Each participant's own server-filtered view of the state after this turn. Notification delivers
-    /// each entry to its <c>user:{PlayerId}</c> group; hidden information is already stripped per player
-    /// by the game processor, so a participant only ever receives what they are allowed to see.
+    /// Each participant's own view of the state after this turn, delivered to that player alone: the game takes out
+    /// what is hidden from each before it leaves the server.
     /// </summary>
     public IReadOnlyList<GameParticipantView> Views { get; init; } = Array.Empty<GameParticipantView>();
 }
