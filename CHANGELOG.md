@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-08
+
+Every event and every value it carries described — who publishes it, what each member means, what a null says — and
+the package's build holding it so; the events themselves are the same. A consumer takes the platform's libraries at
+1.39.0 or later with it.
+
 ### Changed
 
 - **Every event and every value it carries is described:** who publishes it and when, what each member means, its
