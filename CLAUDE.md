@@ -32,9 +32,10 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
   it, what it means, what a null says — and an undescribed one is an error (CS1591; a record's parameter left out of
   its description, CS1573).
 - **CI:** `.github/workflows/pr-pipeline.yml` — restore, gitleaks over the commits it checks (the platform's text rules
-  from the shared checks' package, extending this repository's `.gitleaks.toml`), build, the format gate — runs on
-  every push to `main` (this repository works on it directly) and on a pull request; `main-pipeline.yml` publishes on a
-  `v*` tag.
+  from the shared checks' package, extending this repository's `.gitleaks.toml`), build, the format gate — runs on a
+  pull request to `main` (a change comes in only so, from a feature branch; the job `build-format` is required by the
+  branch's ruleset) and on the merge's push; `main-pipeline.yml` publishes on a `v*` tag, put on the merge of the release
+  pull request and never moved or deleted (a ruleset).
 
 ## Consumers
 `identity`, `chat`, `game`, `notification` and both BFFs (`user-bff`, `admin-bff` — the identity events that end an
