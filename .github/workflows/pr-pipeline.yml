@@ -3,9 +3,13 @@ name: PR Pipeline
 on:
   pull_request:
     branches: [main]
-  # This repository works on main directly: a change reaches it by a push, so the checks run on each push as well.
+  # A change comes in by a pull request; its merge is a push to main, checked as well.
   push:
     branches: [main]
+
+# The checks read the repository and nothing else: the token gets no other right.
+permissions:
+  contents: read
 
 concurrency:
   # A pull request's newer run replaces its older one. A push's run checks that push's own commits, which no later run
@@ -18,9 +22,8 @@ jobs:
     # A fixed image, moved on deliberately (ubuntu-latest switches under us).
     runs-on: ubuntu-24.04
     env:
-      # Platform.Shared.Contracts is a private GitHub Package in the `platform-shared` org.
-      # Restore needs a PAT with `read:packages` for that org (PACKAGES_READ_TOKEN repo secret);
-      # the default GITHUB_TOKEN cannot read another org's private packages.
+      # Platform.Shared.Contracts comes from the `platform-shared` org's GitHub Packages feed, which asks for a token even
+      # for a public package: a PAT with `read:packages` (the PACKAGES_READ_TOKEN repository secret).
       NuGetPackageSourceCredentials_PlatformShared: Username=${{ github.actor }};Password=${{ secrets.PACKAGES_READ_TOKEN }}
     steps:
       # The whole history: gitleaks below reads the commits this run checks.
