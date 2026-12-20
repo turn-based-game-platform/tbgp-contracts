@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **The workflows call every action by its commit**, not by a tag its author could move to other code, its version in
+  a comment; Dependabot proposes the next one by a pull request (`.github/dependabot.yml`).
+
 ## [1.4.0] - 2026-12-08
 
 Every event and every value it carries described — who publishes it, what each member means, what a null says — and
