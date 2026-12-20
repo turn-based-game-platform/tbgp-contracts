@@ -22,6 +22,8 @@ jobs:
   build-format:
     # A fixed image, moved on deliberately (ubuntu-latest switches under us).
     runs-on: ubuntu-24.04
+    # A hung step ends here, not at GitHub's six hours (a run takes a minute or two).
+    timeout-minutes: 20
     env:
       # Platform.Shared.Contracts comes from the `platform-shared` org's GitHub Packages feed, which asks for a token even
       # for a public package: the run's own token reads it.
