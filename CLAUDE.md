@@ -13,17 +13,17 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
 - **Every event is an immutable `sealed record` extending `IntegrationEvent`** (from
   `Platform.Shared.Contracts`, available via a global `Using`). Init-only properties, no methods. Small
   value records an event carries (e.g. `GameParticipantView`) live next to it and stay logic-free.
-- **Versioning:** the version lives only in the git tag `vX.Y.Z` (CI packs with `-p:Version`) and in
-  `CHANGELOG.md`. Commits: `type(scope): description`, scope = the producing service (`chat`, `game`, `identity` — the
+- **Versioning:** the version is `<VersionPrefix>` in the project and its section of `CHANGELOG.md`, both in the
+  release commit; every merge to `main` releases it, so a pull request from `develop` to `main` always raises it. Commits: `type(scope): description`, scope = the producing service (`chat`, `game`, `identity` — the
   folders `ChatService/`, `GameService/`, `IdentityService/`), `api` (the package's public API as a whole — its
   descriptions, its gate), `deps`, `workflows`, `release`; a document — `readme`, `claude`, `changelog`.
 - **Namespaces = folder hierarchy:** `TurnBasedGame.Contracts.{ChatService|GameService|IdentityService}`.
   The .NET type name + namespace is the MassTransit urn — **renaming/moving a type is a breaking bus
   change**; coordinate producers + consumers (pre-release only).
 - **No business logic, no EF, no MediatR, no MassTransit reference here** — just the message shapes.
-- Keep `CHANGELOG.md` current (Keep a Changelog + SemVer). Publish on a `v*` tag: the pipeline packs and pushes the
-  package, then publishes the version's release page on GitHub from its changelog section (a tag without one
-  publishes nothing).
+- Keep `CHANGELOG.md` current (Keep a Changelog + SemVer). A merge to `main` publishes: the pipeline packs and pushes the
+  package, tags the merge `vX.Y.Z`, then publishes the version's release page on GitHub from its changelog section (a
+  version already released, one not above the last or one without a section publishes nothing).
 - File-scoped namespaces, primary constructors where applicable, `dotnet format` clean (CI gate:
   whitespace, style and analyzers).
 - **The shared checks:** `Platform.Shared.Build` is a global package reference (`Directory.Packages.props`) — analyzers
@@ -34,9 +34,9 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
 - **CI:** `.github/workflows/pr-pipeline.yml` — restore (the platform's packages read with the run's own token, no
   secret), gitleaks over the commits it checks (the platform's text rules
   from the shared checks' package, extending this repository's `.gitleaks.toml`), build, the format gate — runs on a
-  pull request to `main` (a change comes in only so, from a feature branch; the job `build-format` is required by the
-  branch's ruleset) and on the merge's push; `main-pipeline.yml` publishes on a `v*` tag, put on the merge of the release
-  pull request and never moved or deleted (a ruleset). Every action a workflow calls is pinned by its commit, its
+  pull request to `develop` or `main` (a change comes in only so, from a feature branch to `develop`; the job
+  `build-format` is required by the branches' ruleset) and on the merge's push; `main-pipeline.yml` publishes on a merge
+  to `main` and tags it `vX.Y.Z`, never moved or deleted (a ruleset). Every action a workflow calls is pinned by its commit, its
   version in a comment, which Dependabot moves on (`.github/dependabot.yml`).
 
 ## Consumers
