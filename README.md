@@ -39,6 +39,9 @@ means, what a null says — and the package's build holds it so: an undescribed 
 
 ## Build
 
+Restoring takes the platform's packages from GitHub Packages, which asks for a token even for a public package — a
+classic one with `read:packages`: [how to give it](https://github.com/turn-based-game-platform/tbgp-deploy#build-a-service-from-source).
+
 ```bash
 dotnet build
 ```
