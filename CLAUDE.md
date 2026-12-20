@@ -36,7 +36,8 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
   from the shared checks' package, extending this repository's `.gitleaks.toml`), build, the format gate — runs on a
   pull request to `develop` or `main` (a change comes in only so, from a feature branch to `develop`; the job
   `build-format` is required by the branches' ruleset) and on the merge's push; `main-pipeline.yml` publishes on a merge
-  to `main` and tags it `vX.Y.Z`, never moved or deleted (a ruleset). Every action a workflow calls is pinned by its commit, its
+  to `main` and tags it `vX.Y.Z`, never moved or deleted (a ruleset); the version a merge to `main` would release is
+  checked by both — the pull request to `main` and the release (`.github/scripts/release-version.sh`). Every action a workflow calls is pinned by its commit, its
   version in a comment, which Dependabot moves on (`.github/dependabot.yml`).
 
 ## Consumers

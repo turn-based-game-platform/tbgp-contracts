@@ -12,7 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A release is a merge to `main`:** the version is the project's `<VersionPrefix>`, raised by the pull request from
   `develop` to `main` with its section here; its merge has the pipeline pack and publish the package, tag the merge
   `vX.Y.Z` and make the release page. A version already released, one not above the last or one without its section
-  stops it before anything is published. Changes come from a feature branch to `develop`.
+  stops it before anything is published — and the pull request to `main` checks the same before its merge
+  (`.github/scripts/release-version.sh`, run by both). Changes come from a feature branch to `develop`.
 
 ### Security
 
