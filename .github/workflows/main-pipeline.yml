@@ -13,8 +13,9 @@ jobs:
       contents: write   # the release's page
       packages: write
     env:
-      # Restore of Platform.Shared.Contracts (platform-shared org) needs a cross-org PAT.
-      NuGetPackageSourceCredentials_PlatformShared: Username=${{ github.actor }};Password=${{ secrets.PACKAGES_READ_TOKEN }}
+      # Platform.Shared.Contracts comes from the `platform-shared` org's GitHub Packages feed, which asks for a token even
+      # for a public package: the run's own token reads it.
+      NuGetPackageSourceCredentials_PlatformShared: Username=${{ github.actor }};Password=${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

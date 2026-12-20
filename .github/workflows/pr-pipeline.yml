@@ -7,9 +7,10 @@ on:
   push:
     branches: [main]
 
-# The checks read the repository and nothing else: the token gets no other right.
+# The checks read the repository and the platform's packages, nothing else.
 permissions:
   contents: read
+  packages: read
 
 concurrency:
   # A pull request's newer run replaces its older one. A push's run checks that push's own commits, which no later run
@@ -23,8 +24,8 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       # Platform.Shared.Contracts comes from the `platform-shared` org's GitHub Packages feed, which asks for a token even
-      # for a public package: a PAT with `read:packages` (the PACKAGES_READ_TOKEN repository secret).
-      NuGetPackageSourceCredentials_PlatformShared: Username=${{ github.actor }};Password=${{ secrets.PACKAGES_READ_TOKEN }}
+      # for a public package: the run's own token reads it.
+      NuGetPackageSourceCredentials_PlatformShared: Username=${{ github.actor }};Password=${{ github.token }}
     steps:
       # The whole history: gitleaks below reads the commits this run checks.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

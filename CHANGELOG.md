@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **The workflows call every action by its commit**, not by a tag its author could move to other code, its version in
   a comment; Dependabot proposes the next one by a pull request (`.github/dependabot.yml`).
+- **No long-lived token in the pipelines:** the platform's packages are read with the run's own token, not a personal
+  access token kept as a secret.
 
 ## [1.4.0] - 2026-12-08
 
