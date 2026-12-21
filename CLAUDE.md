@@ -21,8 +21,10 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
   The .NET type name + namespace is the MassTransit urn — **renaming/moving a type is a breaking bus
   change**; coordinate producers + consumers (pre-release only).
 - **No business logic, no EF, no MediatR, no MassTransit reference here** — just the message shapes.
-- Keep `CHANGELOG.md` current (Keep a Changelog + SemVer). A merge to `main` publishes: the pipeline packs and pushes the
-  package, tags the merge `vX.Y.Z`, then publishes the version's release page on GitHub from its changelog section (a
+- Keep `CHANGELOG.md` current (Keep a Changelog + SemVer). A merge to `main` publishes: the pipeline packs, tags the
+  merge `vX.Y.Z` — first, holding the version to that commit: a run cut short is run again to finish, a later commit
+  with the same version stops — pushes the package, then publishes the version's release page on GitHub from its
+  changelog section (a
   version already released, one not above the last or one without a section publishes nothing).
 - File-scoped namespaces, primary constructors where applicable, `dotnet format` clean (CI gate:
   whitespace, style and analyzers).
