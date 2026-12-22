@@ -49,9 +49,11 @@ dotnet build
 ## Versioning
 
 SemVer, the project's `<VersionPrefix>`. A change comes in from a feature branch to `develop`; a merge to `main`
-publishes the version (see `.github/workflows/main-pipeline.yml`): the package, the tag `vX.Y.Z` and the version's
+publishes the version (see `.github/workflows/main-pipeline.yml`): the package with the attestation of its build
+(`gh attestation verify <the package's file> --owner turn-based-game-platform`), the tag `vX.Y.Z` and the version's
 release page on GitHub, made of its `CHANGELOG.md` section (a version already released, one not above the last, one
-without a section or one whose release before never ran publishes nothing). Independent of the `Platform.Shared.*` lockstep version.
+without a section or one whose release before never ran publishes nothing). Independent of the `Platform.Shared.*`
+lockstep version.
 
 ## License
 

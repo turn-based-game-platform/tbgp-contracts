@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a comment; Dependabot proposes the next one by a pull request (`.github/dependabot.yml`).
 - **No long-lived token in the pipelines:** the platform's packages are read with the run's own token, not a personal
   access token kept as a secret.
+- **The package carries the attestation of its build** (`actions/attest`, a provenance the release signs with the run's
+  own identity, kept by GitHub): that the package is this workflow's build of this commit —
+  `gh attestation verify <the package's file> --owner turn-based-game-platform`.
 
 ## [1.4.0] - 2026-12-08
 
