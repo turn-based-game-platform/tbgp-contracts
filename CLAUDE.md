@@ -25,7 +25,8 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
   merge `vX.Y.Z` — first, holding the version to that commit: a run cut short is run again to finish, a later commit
   with the same version stops — pushes the package, then publishes the version's release page on GitHub from its
   changelog section (a
-  version already released, one not above the last or one without a section publishes nothing).
+  version already released, one not above the last, one without a section or one whose release before never ran
+  publishes nothing).
 - File-scoped namespaces, primary constructors where applicable, `dotnet format` clean (CI gate:
   whitespace, style and analyzers).
 - **The shared checks:** `Platform.Shared.Build` is a global package reference (`Directory.Packages.props`) — analyzers

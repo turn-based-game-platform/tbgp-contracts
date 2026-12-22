@@ -3,8 +3,8 @@ name: Main Pipeline
 # A merge to main releases the package: every merge to main carries a new <VersionPrefix>
 # (src/TurnBasedGame.Contracts/TurnBasedGame.Contracts.csproj) and its section in CHANGELOG.md. The build and the format
 # gate run again (the package has no tests), the package goes to GitHub Packages, the merge commit gets the annotated tag
-# v<version> and the version its release page. A version already tagged, one not above the last, or one without a
-# changelog section stops the run before anything is published.
+# v<version> and the version its release page. A version already tagged, one not above the last, one without a
+# changelog section, or one whose release before never ran stops the run before anything is published.
 
 on:
   push:

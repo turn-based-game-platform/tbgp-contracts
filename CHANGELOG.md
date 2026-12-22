@@ -13,9 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `develop` to `main` with its section here; its merge has the pipeline pack the package, tag the merge `vX.Y.Z`,
   publish it and make the release page — the tag first: no one moves it, so it holds the version to that commit, a run
   cut short is run again to finish, and a later commit with the same version stops. A version tagged on another commit,
-  one not above the last or one without its section stops it before anything is published — and the pull request to
-  `main` checks the same before its merge (`.github/scripts/release-version.sh`, run by both). Changes come from a
-  feature branch to `develop`.
+  one not above the last, one without its section or one whose section before is not the last release stops it before
+  anything is published — GitHub keeps one pending run of a release and drops the one before it for the next, so a
+  release that never ran is run first; the pull request to `main` checks the same before its merge
+  (`.github/scripts/release-version.sh`, run by both). Changes come from a feature branch to `develop`.
 
 ### Security
 

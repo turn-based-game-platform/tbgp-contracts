@@ -50,8 +50,8 @@ dotnet build
 
 SemVer, the project's `<VersionPrefix>`. A change comes in from a feature branch to `develop`; a merge to `main`
 publishes the version (see `.github/workflows/main-pipeline.yml`): the package, the tag `vX.Y.Z` and the version's
-release page on GitHub, made of its `CHANGELOG.md` section (a version already released, one not above the last or one
-without a section publishes nothing). Independent of the `Platform.Shared.*` lockstep version.
+release page on GitHub, made of its `CHANGELOG.md` section (a version already released, one not above the last, one
+without a section or one whose release before never ran publishes nothing). Independent of the `Platform.Shared.*` lockstep version.
 
 ## License
 
