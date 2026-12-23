@@ -38,7 +38,8 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
   left out of its description, CS1573).
 - **CI:** `.github/workflows/pr-pipeline.yml` — restore (the platform's packages read with the run's own token, no
   secret), gitleaks over the commits it checks (the platform's text rules
-  from the shared checks' package, extending this repository's `.gitleaks.toml`), build, the format gate — runs on a
+  from the shared checks' package, extending this repository's `.gitleaks.toml`), actionlint with shellcheck over the
+  workflows (its image pinned by digest), build, the format gate — runs on a
   pull request to `develop` or `main` (a change comes in only so, from a feature branch to `develop`; the job
   `build-format` is required by the branches' ruleset) and on the merge's push; `main-pipeline.yml` publishes on a merge
   to `main` — the package with the attestation of its build (`actions/attest`, kept by GitHub — `gh attestation

@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   anything is published — GitHub keeps one pending run of a release and drops the one before it for the next, so a
   release that never ran is run first; the pull request to `main` checks the same before its merge
   (`.github/scripts/release-version.sh`, run by both). Changes come from a feature branch to `develop`.
+- **The checks read the workflows too** (actionlint, with shellcheck over their scripts): the release's runs only on a
+  merge to `main`, so a mistake in it showed at a release.
 
 ### Security
 
