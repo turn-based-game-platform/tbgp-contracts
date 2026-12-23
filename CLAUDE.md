@@ -30,7 +30,9 @@ libs stay product-agnostic (only the `IntegrationEvent` envelope stays there, re
 - File-scoped namespaces, primary constructors where applicable, `dotnet format` clean (CI gate:
   whitespace, style and analyzers).
 - **The shared checks:** `Platform.Shared.Build` is a global package reference (`Directory.Packages.props`) — analyzers
-  as errors, the C# style, the banned APIs, the reference checks, the audit of vulnerable packages. The package is a
+  as errors, the C# style, the banned APIs, the reference checks, the audit of vulnerable packages (its settings in
+  `Directory.Packages.props` and `.editorconfig` the platform's text — a restore and an editor read no package, the
+  build checks both). The package is a
   public API (`PlatformPublicApi` in its project): every event, every value record and every member is described —
   who publishes it, what it means, what a null says — and an undescribed one is an error (CS1591; a record's parameter
   left out of its description, CS1573).
