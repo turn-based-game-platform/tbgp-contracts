@@ -30,10 +30,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Dependencies
 
-- **Platform.Shared 1.40.0**, past 1.39.0: the package depends on `Platform.Shared.Contracts` 1.40.0 — a consumer
-  takes the libraries 1.40.0 at least; the C# style comes with the shared checks — a namespace file-scoped and every
-  statement's body in braces are errors, `var` and a primary constructor are suggested — where `.editorconfig` held it
-  so far. The events are the same.
+- **Platform.Shared 1.41.0** (breaking), past 1.39.0: the package depends on `Platform.Shared.Contracts` 1.41.0 — a
+  consumer takes the libraries 1.41.0 at least; the C# style comes with the shared checks — a namespace file-scoped
+  and every statement's body in braces are errors, `var` and a primary constructor are suggested — where
+  `.editorconfig` held it so far; a vulnerable package, transitive ones too, fails the restore — its settings are in
+  `Directory.Packages.props`, as a restore reads none of a package's — and the shared checks hold them and
+  `.editorconfig` to the platform's text. The events are the same.
 
 ## [1.4.0] - 2026-12-08
 
