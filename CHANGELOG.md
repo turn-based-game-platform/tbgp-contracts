@@ -28,6 +28,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   own identity, kept by GitHub): that the package is this workflow's build of this commit —
   `gh attestation verify <the package's file> --owner turn-based-game-platform`.
 
+### Dependencies
+
+- **Platform.Shared 1.40.0**, past 1.39.0: the package depends on `Platform.Shared.Contracts` 1.40.0 — a consumer
+  takes the libraries 1.40.0 at least; the C# style comes with the shared checks — a namespace file-scoped and every
+  statement's body in braces are errors, `var` and a primary constructor are suggested — where `.editorconfig` held it
+  so far. The events are the same.
+
 ## [1.4.0] - 2026-12-08
 
 Every event and every value it carries described — who publishes it, what each member means, what a null says — and
